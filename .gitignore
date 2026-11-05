@@ -35,3 +35,10 @@ addon.local.gradle.kts
 addon.late.local.gradle
 addon.late.local.gradle.kts
 layout.json
+
+# Local design drafts and validation notes
+/artwork/
+/composite-ui-mockup.html
+/composite-icon-mockup.html
+/COMPOSITE_REPAIR_VALIDATION.md
+/.agents/

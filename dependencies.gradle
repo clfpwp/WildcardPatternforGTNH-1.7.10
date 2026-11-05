@@ -33,17 +33,26 @@
  *
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
+// Keep the existing API baseline; overrides allow testing against an installed newer pack.
+def wildcardGtVersion = findProperty("wildcardGtVersion") ?: "5.09.52.594"
+def wildcardAe2Version = findProperty("wildcardAe2Version") ?: "rv3-beta-977-GTNH"
+def wildcardAe2fcVersion = findProperty("wildcardAe2fcVersion") ?: "1.5.85-gtnh"
+
 dependencies {
-    compileOnly("com.github.GTNewHorizons:AE2FluidCraft-Rework:1.5.85-gtnh:dev")
+    compileOnly("com.github.GTNewHorizons:AE2FluidCraft-Rework:${wildcardAe2fcVersion}:dev")
     testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.10.2")
+    // The recipe fixture loader instruments GT's modern class files, not only vanilla Java 6 classes.
+    testImplementation("org.ow2.asm:asm-tree:9.8")
+    testImplementation("org.ow2.asm:asm-commons:9.8")
+    testImplementation("org.ow2.asm:asm-util:9.8")
     testRuntimeOnly("org.lwjgl.lwjgl:lwjgl:2.9.4-nightly-20150209")
-    compileOnly("com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:rv3-beta-977-GTNH:dev")
-    compileOnly("com.github.GTNewHorizons:GT5-Unofficial:5.09.52.594:dev")
+    compileOnly("com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:${wildcardAe2Version}:dev")
+    compileOnly("com.github.GTNewHorizons:GT5-Unofficial:${wildcardGtVersion}:dev")
     compileOnly("com.github.GTNewHorizons:NotEnoughItems:2.8.101-GTNH:dev")
     compileOnly("com.github.GTNewHorizons:ModularUI:1.3.4:dev")
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:rv3-beta-977-GTNH:dev")
-    runtimeOnlyNonPublishable("com.github.GTNewHorizons:GT5-Unofficial:5.09.52.594:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:Applied-Energistics-2-Unofficial:${wildcardAe2Version}:dev")
+    runtimeOnlyNonPublishable("com.github.GTNewHorizons:GT5-Unofficial:${wildcardGtVersion}:dev")
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:NotEnoughItems:2.8.101-GTNH:dev")
     runtimeOnlyNonPublishable("com.github.GTNewHorizons:ModularUI:1.3.4:dev")
 }
